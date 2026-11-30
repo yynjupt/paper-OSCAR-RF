@@ -68,6 +68,16 @@ python main_test.py \
 
 The test entry point evaluates retained optical sequences and prints MAE, RMSE, PSNR, SSIM, and SAM. For the paper's reconstruction protocol, read the masked-input results. The artificial mask designates the reconstruction targets, and the real cloud mask excludes contaminated reference pixels. The supplied test config evaluates with EMA weights.
 
+
+## Pretrained Weights
+
+Download the [OSCAR-RF pretrained weights for PASTIS-R](https://github.com/yynjupt/paper-OSCAR-RF/releases/tag/v1.0.0).
+
+Extract `results.zip` into the repository root (the directory containing
+`main_test.py`). The archive contains the model checkpoint and its
+corresponding `config.yaml`.
+
+
 ## Implementation
 
 | File | Role |
