@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+git rm -r --cached -- results/
+git add .gitignore
+git diff --cached --name-status
+/results/
+

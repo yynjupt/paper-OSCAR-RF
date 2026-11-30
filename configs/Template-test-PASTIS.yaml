@@ -1,0 +1,80 @@
+# OSCAR-RF Rectified Flow test template.
+# OSCAR-RF Rectified Flow test template.
+runner: "RFRunner"
+
+training:
+  use_DDP: False
+
+data:
+  dataset: pastis         # Name of the dataset, ['pastis']
+  root: ../PASTIS-R                  # Data root directory
+  split: test
+  channels: all  # all or bgr-nir
+  crop_settings:
+    enabled: False                     # Activate/deactivate spatial cropping.
+    shape: ${tuple:64,64}              # Spatial size of the cropped images.
+    type: random                       # Strategy for spatial cropping. ['random', 'center']
+  max_seq_length:
+  ifTestClip: False
+  norm: True
+  rescale: False
+  ifCTHW: False
+  sats: ["S2", "S1A"]   #[ "S2", "S1A" ]
+  date_rescale: False
+  filter_settings:
+    type: cloud-free                   # Strategy for removing observations with data gaps. ['cloud-free', 'cloud-free_consecutive']
+    min_length: 10                     # Minimum sequence length.
+    return_valid_obs_only: true        # True to return the cloud-filtered sequences, False otherwise.
+
+mask:
+  mask_type: random_clouds               # Mask the input time series with randomly sampled cloud masks or the actual cloud masks. ['random_clouds', 'real_clouds']
+  ratio_masked_frames: 0.5               # Ratio of partially/fully masked images per image time series (upper bound).
+  ratio_fully_masked_frames: 0.0         # Ratio of fully masked images per image time series (upper bound).
+  fixed_masking_ratio: false             # True to vary the masking ratio across different image time series, False otherwise.
+  non_masked_frames: [0]                 # list of int, time steps to be excluded from masking. E.g., [0] never masks the first frame in a sequence.
+  intersect_real_cloud_masks: false      # True to intersect randomly sampled cloud masks with the actual cloud masks, False otherwise.
+  dilate_cloud_masks: false              # True to dilate the cloud masks before masking, False otherwise.
+  fill_type: fill_value                  # Strategy for initializing masked pixels. ['fill_value', 'white_noise', 'mean']
+  fill_value: 1                          # Pixel value of masked pixels. Used if fill_type == 'fill_value'.
+
+model:
+  model_name: "RectifiedFlow"       # part of result path
+  model_type: "RectifiedFlow"       # specify a module
+  # model_load_path:  # model checkpoint path
+  # optim_sche_load_path:  # optimizer scheduler checkpoint path
+
+  EMA:
+    use_ema: True
+    ema_decay: 0.999
+    start_ema_step: 0
+
+  optimizer:
+    optimizer: 'Adam'
+    lr: 2.e-4
+    weight_decay: 0
+    eps: 1.e-15
+
+  lr_scheduler:
+    enabled: true             # Activate/deactivate the learning rate scheduler.
+    name: 'WarmupCosine'      # Learning rate scheduler.
+    warmup_steps: 1000
+
+  params:
+    t_dist: 'lognorm'          # options {'uniform', 'lognorm'}
+    loss_type: 'mask_l2'      # options {'l1', 'mask_l1', 'l2', 'mask_l2'}
+
+    MMDiTParams:
+      input_size: 128
+      patch_size: 4
+      num_frames: 15          # temporal length of the input sequence
+      depth: 4                # number of basic blocks
+      in_channels: 10
+      cond_in_channels: 3     # channel of SAR
+      hidden_size: 256
+      num_heads: 4
+      mlp_ratio: 4.0
+      input_mask: false
+      decoder_dim: 32
+      dropout: 0.1
+      attn_drop: 0
+      proj_drop: 0.1
