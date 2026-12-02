@@ -90,12 +90,16 @@ corresponding `config.yaml`.
 ## Citation
 
 ```bibtex
-@misc{yuan_oscar_rf,
-  title  = {{OSCAR-RF}: A Rectified Flow-Inspired Framework with a Symmetric Dual-Stream Transformer for Multi-Modal Satellite Image Time Series Reconstruction},
-  author = {Yuan, Yuan and Zhang, Ming and Ji, Juncheng and Zhou, Zeng-Guang and Yu, Ying and Liu, Qingshan}，
-  journal={ISPRS Journal of Photogrammetry and Remote Sensing},
-  year={2026},
-  doi={10.1016/j.isprsjprs.2026.11.029}
+@article{YUAN2027797,
+  title = {OSCAR-RF: A Rectified Flow-inspired framework with a Symmetric Dual-Stream Transformer for multi-modal satellite image time series reconstruction},
+  journal = {ISPRS Journal of Photogrammetry and Remote Sensing},
+  volume = {243},
+  pages = {797-817},
+  year = {2027},
+  issn = {0924-2716},
+  doi = {https://doi.org/10.1016/j.isprsjprs.2026.11.029},
+  url = {https://www.sciencedirect.com/science/article/pii/S092427162600585X},
+  author = {Yuan Yuan and Ming Zhang and Juncheng Ji and Zeng-Guang Zhou and Ying Yu and Qingshan Liu},
 }
 ```
 
